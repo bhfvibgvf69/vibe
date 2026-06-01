@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Твой цифровой вайб • опросник по тренду TikTok</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f0ff 0%, #e8e0f8 100%);
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* главная карточка */
+    .quiz-container {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      padding: 2rem 1.8rem;
+      transition: all 0.2s;
+      border: 1px solid #ffffffaa;
+    }
+
+    /* шапка */
+    .header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      background: #f0e5ff;
+      color: #6b3fa0;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.8rem;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2a1b4d, #9b6fdf, #ff9b6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+    }
+    .sub {
+      color: #6d5c8a;
+      font-size: 0.85rem;
+    }
+
+    /* прогресс */
+    .progress-bar {
+      background: #ede5f5;
+      border-radius: 60px;
+      height: 6px;
+      margin: 1.8rem 0 1.2rem;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: #9b6fdf;
+      width: 0%;
+      height: 100%;
+      border-radius: 60px;
+      transition: width 0.25s ease;
+    }
+
+    /* вопросы */
+    .question-text {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #2c1d47;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+    .option {
+      background: #f7f3fe;
+      border: 1px solid #ddd2f0;
+      border-radius: 60px;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2e1f46;
+      cursor: pointer;
+      transition: 0.1s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .option:hover {
+      background: #ede2ff;
+      transform: scale(0.98);
+      border-color: #b18ef0;
+    }
+    .option.selected {
+      background: #6b3fa0;
+      border-color: #6b3fa0;
+      color: white;
+      box-shadow: 0 4px 10px rgba(107, 63, 160, 0.2);
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .nav-btn {
+      background: #ede5f5;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #4a3680;
+      cursor: pointer;
+      transition: 0.1s;
+      flex: 1;
+      text-align: center;
+    }
+    .nav-btn.next {
+      background: #9b6fdf;
+      color: white;
+    }
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* результат */
+    .result-box {
+      text-align: center;
+      animation: fadeSlide 0.3s ease;
+    }
+    .vibe-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .vibe-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2a1b4d, #9b6fdf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0.5rem 0;
+    }
+    .vibe-desc {
+      background: #f5f0fe;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      color: #3d2e5c;
+      line-height: 1.4;
+    }
+    .reset-btn {
+      background: #ede5f5;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: bold;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #a291c2;
+      margin-top: 1.8rem;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 550px) {
+      .quiz-container {
+        padding: 1.3rem;
+      }
+      .question-text {
+        font-size: 1.1rem;
+      }
+      .option {
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+      }
+      .vibe-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="quiz-container" id="quizApp">
+  <div class="header">
+    <div class="badge">⚡ вирусный тренд 2026</div>
+    <h1>твой цифровой вайб</h1>
+    <div class="sub">какой пример из таблицы умножения отражает твою личность?</div>
+  </div>
+  <div id="dynamicContent"></div>
+  <footer>по мотивам тикток-тренда — математика, которая чувствует</footer>
+</div>
+
+<script>
+  // ------------------------------------------------------------
+  // 8 ВОПРОСОВ — ПОСЛЕДНИЙ ТРЕНД ТИКТОК  (5×5, 7×7, 9×9, 8×8, 6×6)
+  // https://srsly.ru/article/52052/
+  // https://www.marieclaire.ru/psihologiya/7--7--49-formula-idealnogo-parnya-kotoruyu-pridumal-tiktok/
+  // https://ria.city/20260416/trend-matematika-tiktok-1973851656.html
+  // ------------------------------------------------------------
+  const QUESTIONS = [
+    {
+      text: "Какой музыкальный жанр крутится у тебя в плейлисте чаще всего?",
+      options: [
+        { text: "Хип‑хоп / рэп — ритмично и драйвово", vibe: "sporty" },            // 5×5=25
+        { text: "Инди / альтернатива — что-то тёплое и душевное", vibe: "soft" },    // 8×8=64
+        { text: "Классика / джаз — глубоко и статусно", vibe: "mature" },           // 9×9=81
+        { text: "Поп / электроника — весело и легко", vibe: "magic" },             // 7×7=49
+        { text: "Лоу‑фай / чилл — спокойно, без напряга", vibe: "chill" }           // 6×6=36
+      ]
+    },
+    {
+      text: "Какую одежду ты выбираешь в обычный день?",
+      options: [
+        { text: "Спортивка / оверсайз — удобно и свободно", vibe: "sporty" },
+        { text: "Классика / тёмные тона — стиль и аккуратность", vibe: "mature" },
+        { text: "Мягкие свитера, уютные вещи", vibe: "soft" },
+        { text: "Что‑то яркое, с принтами, выделяться", vibe: "magic" },
+        { text: "Простые базовые вещи, без лишнего", vibe: "chill" }
+      ]
+    },
+    {
+      text: "Как ты обычно проводишь вечер пятницы?",
+      options: [
+        { text: "Тусовка / компания / движ", vibe: "sporty" },
+        { text: "Вечеринка в клубе или караоке", vibe: "magic" },
+        { text: "Смотрю кино / сериал под пледом", vibe: "soft" },
+        { text: "Спокойно, без суеты (может, книга)", vibe: "chill" },
+        { text: "В ресторане / на светском мероприятии", vibe: "mature" }
+      ]
+    },
+    {
+      text: "Какой стиль в общении тебе ближе?",
+      options: [
+        { text: "Лёгкий, с юмором, притягиваю людей", vibe: "magic" },
+        { text: "Уверенный, спокойный, располагаю к себе", vibe: "soft" },
+        { text: "Открытый, дружелюбный, энергичный", vibe: "sporty" },
+        { text: "Сдержанный, но внутри харизма", vibe: "mature" },
+        { text: "Неторопливый, без лишних эмоций", vibe: "chill" }
+      ]
+    },
+    {
+      text: "Что для тебя важнее в паре / отношениях?",
+      options: [
+        { text: "Взаимопонимание и уют", vibe: "soft" },
+        { text: "Страсть и яркие эмоции", vibe: "magic" },
+        { text: "Общие активности / спорт", vibe: "sporty" },
+        { text: "Стабильность и надёжность", vibe: "chill" },
+        { text: "Уважение, стиль, интеллект", vibe: "mature" }
+      ]
+    },
+    {
+      text: "Твоя реакция на неожиданную проблему?",
+      options: [
+        { text: "Быстро решаю, без паники", vibe: "sporty" },
+        { text: "Спокойно обдумаю и найду выход", vibe: "chill" },
+        { text: "Подключаю обаяние и решаю", vibe: "magic" },
+        { text: "Ищу логический подход, без эмоций", vibe: "mature" },
+        { text: "Легко адаптируюсь, не напрягаюсь", vibe: "soft" }
+      ]
+    },
+    {
+      text: "Какой эмодзи лучше всего описывает твоё настроение по умолчанию?",
+      options: [
+        { text: "😎 крутой, уверенный", vibe: "sporty" },
+        { text: "🪄 загадочный, притягательный", vibe: "magic" },
+        { text: "☁️ спокойный, расслабленный", vibe: "chill" },
+        { text: "🦋 мягкий, душевный", vibe: "soft" },
+        { text: "👔 сдержанный, статусный", vibe: "mature" }
+      ]
+    },
+    {
+      text: "Какое качество в людях ты ценишь больше всего?",
+      options: [
+        { text: "Жизнерадостность и энергия", vibe: "sporty" },
+        { text: "Интеллект и чувство стиля", vibe: "mature" },
+        { text: "Доброта и мягкость", vibe: "soft" },
+        { text: "Спонтанность, искра, харизма", vibe: "magic" },
+        { text: "Спокойствие и надёжность", vibe: "chill" }
+      ]
+    }
+  ];
+
+  // ----- 5 типов цифрового вайба -----
+  const VIBE_DATA = {
+    sporty: {
+      title: "5 × 5 = 25",
+      fullName: "Спортивный / золотистый ретривер",
+      description: "Ты — классика жанра. Уверенный, дружелюбный и стабильный, как 5×5. С тобой легко, ты заряжаешь энергией и всегда готов к движухе. Атлетичный вайб без агрессии, настоящий «свой парень».",
+      longDescription: "В TikTok ты — тот самый спортсмен из американских фильмов[reference:5], добрый и с хорошим чувством юмора[reference:6]. Тебя ценят за надёжность и искренность. Твой девиз — «ровно и без нервов».",
+      icon: "🏅"
+    },
+    magic: {
+      title: "7 × 7 = 49",
+      fullName: "Магический / идеальное попадание",
+      description: "Ты — главный краш-символ этого тренда. С тобой всё складывается без усилий, как идеальное уравнение 7×7[reference:7]. Ты угадываешь желания, чувствуешь границы и выглядишь аккуратно.",
+      longDescription: "В TikTok тебя называют «идеальным попаданием»[reference:8]. Твоя фишка — уверенность без агрессии[reference:9], при этом ты остаёшься загадочным и притягательным, как поп-звезда.",
+      icon: "🪄"
+    },
+    mature: {
+      title: "9 × 9 = 81",
+      fullName: "Зрелый / стильный минимализм",
+      description: "Ты — про статус, вкус и сдержанность. Как 9×9, ты вызываешь уважение и ассоциируешься с классикой: костюм, четкие границы и интеллект.",
+      longDescription: "По версии тиктока это зрелый мужчина в строгом костюме[reference:10], который знает себе цену. Твоя эстетика — дорого-богато, но без пафоса.",
+      icon: "👔"
+    },
+    soft: {
+      title: "8 × 8 = 64",
+      fullName: "Мягкий / уютный харизматик",
+      description: "Ты располагаешь к себе с первого взгляда. Как 8×8, ты уютный, мягкий, но при этом интересный — тебя сравнивают с персонажами вроде братьев Уизли[reference:11].",
+      longDescription: "В этом типаже ценят добрую энергетику, умение выслушать и создать уют вокруг. Ты не давишь, но тебя хочется слушать.",
+      icon: "🦋"
+    },
+    chill: {
+      title: "6 × 6 = 36",
+      fullName: "Расслабленный / лёгкая меланхолия",
+      description: "Ты живёшь в своём темпе. 6×6 — это чилл, лоу-фай и отсутствие суеты. Ты не пытаешься всем понравиться, остаёшься собой и ценишь комфорт.",
+      longDescription: "В TikTok про 6×6 говорят «спокойный и адекватный, без истеричности»[reference:12]. Твой вайб — быть в моменте и не париться по пустякам.",
+      icon: "☁️"
+    }
+  };
+
+  let currentIndex = 0;
+  let answers = new Array(QUESTIONS.length).fill(null);
+  let quizStarted = true;
+
+  // функция подсчёта результата (какая "цифра" победила)
+  function computeWinner() {
+    let scores = {
+      sporty: 0,
+      magic: 0,
+      mature: 0,
+      soft: 0,
+      chill: 0
+    };
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const ans = answers[i];
+      if (ans !== null) {
+        const vibeType = QUESTIONS[i].options[ans].vibe;
+        scores[vibeType] += 1;
+      }
+    }
+    let maxVibe = null;
+    let maxCount = -1;
+    for (let [vibe, cnt] of Object.entries(scores)) {
+      if (cnt > maxCount) {
+        maxCount = cnt;
+        maxVibe = vibe;
+      }
+    }
+    return VIBE_DATA[maxVibe];
+  }
+
+  function renderProgress() {
+    const answered = answers.filter(a => a !== null).length;
+    const percent = (answered / QUESTIONS.length) * 100;
+    const fill = document.getElementById("progressFill");
+    if (fill) fill.style.width = percent + "%";
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[currentIndex];
+    const selectedIdx = answers[currentIndex];
+    let optsHtml = "";
+    q.options.forEach((opt, idx) => {
+      const isSelected = (selectedIdx === idx);
+      optsHtml += `<div class="option ${isSelected ? 'selected' : ''}" data-idx="${idx}">${opt.text}</div>`;
+    });
+
+    const container = document.getElementById("dynamicContent");
+    container.innerHTML = `
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="question-text">${currentIndex+1}. ${q.text}</div>
+      <div class="options-grid" id="optionsList">
+        ${optsHtml}
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>◀ НАЗАД</button>
+        <button class="nav-btn next" id="nextBtn">${currentIndex === QUESTIONS.length-1 ? 'УЗНАТЬ ВАЙБ' : 'ДАЛЕЕ ▶'}</button>
+      </div>
+    `;
+    renderProgress();
+
+    // выбор варианта
+    document.querySelectorAll(".option").forEach(opt => {
+      opt.addEventListener("click", (e) => {
+        const idx = parseInt(opt.dataset.idx);
+        answers[currentIndex] = idx;
+        // обновить выделение
+        document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+        opt.classList.add("selected");
+      });
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (answers[currentIndex] === null) {
+        alert("🙌 выбери вариант — так тренд точнее сработает");
+        return;
+      }
+      if (currentIndex + 1 < QUESTIONS.length) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        const winner = computeWinner();
+        showResult(winner);
+      }
+    });
+  }
+
+  function showResult(vibe) {
+    const container = document.getElementById("dynamicContent");
+    container.innerHTML = `
+      <div class="result-box">
+        <div class="vibe-icon">${vibe.icon}</div>
+        <div class="vibe-title">${vibe.title}</div>
+        <div class="vibe-desc">
+          <strong>${vibe.fullName}</strong><br><br>
+          ${vibe.description}<br><br>
+          <span style="font-size:0.85rem; display:block; margin-top:12px;">✨ ${vibe.longDescription}</span>
+        </div>
+        <button class="reset-btn" id="restartBtn">🔄 ПРОЙТИ ЗАНОВО</button>
+      </div>
+    `;
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      currentIndex = 0;
+      answers.fill(null);
+      renderQuestion();
+    });
+  }
+
+  // старт
+  renderQuestion();
+</script>
+</body>
+</html>
